@@ -7,6 +7,15 @@ const fs = require('fs')
 const { error } = require('console')
 
 // GET ดึงข้อมูลทั้งหมดจาก online_course โดย search จาก id
+router.get('/list', (req, res) => {
+    const sql = "SELECT * FROM online_course"
+    connection.query(sql, (err, results) => {
+        if (err) return res.status(500).send(err);
+        res.json(results);
+    });
+});
+
+// GET ดึงข้อมูลทั้งหมดจาก online_course โดย search จาก id
 router.get('/search/:id', (req, res) => {
     const courseId = req.params.id // รับค่า :id
     const sql = "SELECT * FROM online_course WHERE course_id = ?"
